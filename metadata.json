@@ -1,0 +1,6 @@
+{
+  "name": "SAKITA PPDB — Smart Admission System",
+  "description": "Sistem penerimaan peserta didik baru (PPDB) modern dan fleksibel untuk TK, SD, SMP, SMA, madrasah, sekolah Islam, dan pondok pesantren.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
