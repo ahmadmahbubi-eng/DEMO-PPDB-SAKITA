@@ -20,6 +20,7 @@ import { usePpdb } from '../../context/PpdbContext';
 import { ADMIN_MENU_LABELS, ROLE_DEFINITIONS, hasMenuAccess } from '../../data/rbac';
 import { AdminMenuKey, RoleId } from '../../types/ppdb';
 import { BrandMark } from '../shared/BrandMark';
+import { SakitaBrandingFooter } from '../shared/SakitaBrandingFooter';
 
 interface AdminLayoutProps {
   activeMenu: AdminMenuKey;
@@ -257,6 +258,8 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto">
           {children}
         </main>
+
+        <SakitaBrandingFooter settings={settings} variant="admin" />
       </div>
     </div>
   );

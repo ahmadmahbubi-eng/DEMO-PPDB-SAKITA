@@ -15,6 +15,7 @@ import { usePpdb } from '../../context/PpdbContext';
 import { EducationLevelCode } from '../../types/ppdb';
 import { buildWhatsappLink, formatRupiah } from '../../utils/formatters';
 import { BrandMark } from '../shared/BrandMark';
+import { SakitaBrandingFooter } from '../shared/SakitaBrandingFooter';
 
 interface LandingPageProps {
   onStartRegistration: (preselectedLevel?: EducationLevelCode) => void;
@@ -835,45 +836,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         </div>
       </section>
 
-      {/* Quiet Footer */}
-      <footer className="bg-slate-950 text-slate-400 border-t border-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-sm">
-          <div className="space-y-1.5">
-            <div className="flex items-center gap-2.5 text-white font-semibold">
-              <BrandMark settings={settings} size="sm" inverted />
-              <span>{settings.institutionName}</span>
-            </div>
-            <p className="text-xs text-slate-400">
-              {settings.whiteLabelMode
-                ? `Portal Resmi Penerimaan Peserta Didik Baru TP ${settings.academicYear}`
-                : `Didukung oleh SAKITA PPDB — Smart Admission System · ${settings.tagline}`}
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-5 text-xs">
-            <button
-              type="button"
-              onClick={() => onStartRegistration()}
-              className="hover:text-white transition-colors cursor-pointer"
-            >
-              Formulir PPDB
-            </button>
-            <button
-              type="button"
-              onClick={onOpenStatusCheck}
-              className="hover:text-white transition-colors cursor-pointer"
-            >
-              Cek Status
-            </button>
-            <button
-              type="button"
-              onClick={onOpenStaffLogin}
-              className="text-[#D4B77C] hover:underline cursor-pointer font-medium"
-            >
-              Login Panitia
-            </button>
-          </div>
-        </div>
-      </footer>
+      {/* Elegant SAKITA Branding Footer */}
+      <SakitaBrandingFooter
+        settings={settings}
+        variant="public"
+        onStartRegistration={() => onStartRegistration()}
+        onOpenStatusCheck={onOpenStatusCheck}
+        onOpenStaffLogin={onOpenStaffLogin}
+      />
     </div>
   );
 };
